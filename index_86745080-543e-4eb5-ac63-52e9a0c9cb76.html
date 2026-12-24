@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Germanshop</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Modern CSS: custom variables, transitions, responsive polish -->
+  <style>
+    :root {
+      --brand-dark: #1f2937;
+      --brand-gold: #c89b3c;
+      --brand-light: #f8f5ef;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--brand-light);
+    }
+
+    .hero-pattern {
+      background:
+        linear-gradient(rgba(31, 41, 55, 0.78), rgba(31, 41, 55, 0.78)),
+        url("https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .product-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.14);
+    }
+
+    .active-filter {
+      background-color: var(--brand-gold) !important;
+      color: white !important;
+    }
+  </style>
+</head>
+
+<body class="text-gray-800">
+  <!-- Header / Navigation -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <a href="#home" class="text-2xl font-bold text-gray-900">
+        German<span class="text-yellow-600">shop</span>
+      </a>
+
+      <button id="menuBtn" class="md:hidden text-3xl" aria-label="Hap menunë">☰</button>
+
+      <ul id="navMenu" class="hidden md:flex gap-8 font-medium">
+        <li><a class="hover:text-yellow-600" href="#home">Ballina</a></li>
+        <li><a class="hover:text-yellow-600" href="#about">Rreth Nesh</a></li>
+        <li><a class="hover:text-yellow-600" href="#products">Produktet</a></li>
+        <li><a class="hover:text-yellow-600" href="#services">Shërbimet</a></li>
+        <li><a class="hover:text-yellow-600" href="#contact">Kontakti</a></li>
+      </ul>
+    </nav>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white px-6 pb-4 space-y-3 font-medium">
+      <a class="block hover:text-yellow-600" href="#home">Ballina</a>
+      <a class="block hover:text-yellow-600" href="#about">Rreth Nesh</a>
+      <a class="block hover:text-yellow-600" href="#products">Produktet</a>
+      <a class="block hover:text-yellow-600" href="#services">Shërbimet</a>
+      <a class="block hover:text-yellow-600" href="#contact">Kontakti</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-pattern min-h-[75vh] flex items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+      <div class="max-w-2xl">
+        <p class="uppercase tracking-widest text-yellow-400 font-semibold mb-3">Laminat • Dyer • Montim Profesional</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+          Zgjidhje moderne për dysheme dhe dyer cilësore
+        </h1>
+        <p class="text-lg sm:text-xl mb-8 text-gray-100">
+          Germanshop ofron laminat, dyer të brendshme, dyer të jashtme dhe shërbime montimi për shtëpi, banesa dhe biznese.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#products" class="bg-yellow-600 hover:bg-yellow-700 px-7 py-3 rounded-lg font-bold text-center">Shiko Produktet</a>
+          <a href="#contact" class="bg-white text-gray-900 hover:bg-gray-100 px-7 py-3 rounded-lg font-bold text-center">Kërko Ofertë</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-5">Rreth Biznesit Tonë</h2>
+        <p class="text-gray-600 leading-8 mb-5">
+          Germanshop është biznes i specializuar në shitjen dhe montimin e laminatit dhe dyerve. Qëllimi ynë është t’u ofrojmë klientëve produkte cilësore, dizajn modern dhe shërbim të shpejtë e profesional.
+        </p>
+        <p class="text-gray-600 leading-8">
+          Ne punojmë me materiale rezistente, modele bashkëkohore dhe këshillim profesional për zgjedhjen e produktit më të përshtatshëm për hapësirën tuaj.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-yellow-50 p-6 rounded-2xl text-center shadow-sm">
+          <h3 class="text-4xl font-extrabold text-yellow-700">8+</h3>
+          <p class="font-medium">Vite përvojë</p>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-2xl text-center shadow-sm">
+          <h3 class="text-4xl font-extrabold text-gray-800">500+</h3>
+          <p class="font-medium">Klientë të kënaqur</p>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-2xl text-center shadow-sm">
+          <h3 class="text-4xl font-extrabold text-gray-800">24h</h3>
+          <p class="font-medium">Përgjigje për ofertë</p>
+        </div>
+        <div class="bg-yellow-50 p-6 rounded-2xl text-center shadow-sm">
+          <h3 class="text-4xl font-extrabold text-yellow-700">100%</h3>
+          <p class="font-medium">Montim profesional</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">Produktet</h2>
+        <p class="text-gray-600">Zgjidhni kategorinë për të parë produktet tona kryesore.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-10">
+        <button class="filter-btn active-filter px-5 py-2 rounded-full bg-white shadow" data-category="all">Të gjitha</button>
+        <button class="filter-btn px-5 py-2 rounded-full bg-white shadow" data-category="laminat">Laminat</button>
+        <button class="filter-btn px-5 py-2 rounded-full bg-white shadow" data-category="dyer">Dyer</button>
+      </div>
+
+      <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <article class="product-card bg-white rounded-2xl overflow-hidden shadow product-item" data-category="laminat">
+          <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1586105251261-72a756497a11?auto=format&fit=crop&w=900&q=80" alt="Laminat klasik" />
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Laminat Klasik</h3>
+            <p class="text-gray-600 mb-4">I përshtatshëm për banesa dhe hapësira familjare.</p>
+            <p class="text-yellow-700 font-bold">Nga 9.99€ / m²</p>
+          </div>
+        </article>
+
+        <article class="product-card bg-white rounded-2xl overflow-hidden shadow product-item" data-category="laminat">
+          <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=900&q=80" alt="Laminat premium" />
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Laminat Premium</h3>
+            <p class="text-gray-600 mb-4">Rezistent, modern dhe ideal për hapësira intensive.</p>
+            <p class="text-yellow-700 font-bold">Nga 14.99€ / m²</p>
+          </div>
+        </article>
+
+        <article class="product-card bg-white rounded-2xl overflow-hidden shadow product-item" data-category="dyer">
+          <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80" alt="Derë e brendshme" />
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Dyer të Brendshme</h3>
+            <p class="text-gray-600 mb-4">Modele elegante për dhoma, zyra dhe korridore.</p>
+            <p class="text-yellow-700 font-bold">Nga 89.00€</p>
+          </div>
+        </article>
+
+        <article class="product-card bg-white rounded-2xl overflow-hidden shadow product-item" data-category="dyer">
+          <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Derë e jashtme" />
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Dyer të Jashtme</h3>
+            <p class="text-gray-600 mb-4">Siguri, izolim dhe pamje moderne për hyrje.</p>
+            <p class="text-yellow-700 font-bold">Nga 199.00€</p>
+          </div>
+        </article>
+
+        <article class="product-card bg-white rounded-2xl overflow-hidden shadow product-item" data-category="laminat">
+          <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=900&q=80" alt="Laminat rezistent ndaj ujit" />
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Laminat Rezistent ndaj Ujit</h3>
+            <p class="text-gray-600 mb-4">Zgjidhje praktike për kuzhina dhe hapësira të ngarkuara.</p>
+            <p class="text-yellow-700 font-bold">Nga 17.99€ / m²</p>
+          </div>
+        </article>
+
+        <article class="product-card bg-white rounded-2xl overflow-hidden shadow product-item" data-category="dyer">
+          <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Derë moderne" />
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">Dyer Moderne</h3>
+            <p class="text-gray-600 mb-4">Dizajn minimal dhe ngjyra të përshtatshme për ambiente moderne.</p>
+            <p class="text-yellow-700 font-bold">Nga 129.00€</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">Shërbimet</h2>
+        <p class="text-gray-600">Përveç shitjes, ofrojmë edhe shërbime profesionale për realizimin e plotë të projektit.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-8 rounded-2xl bg-gray-50 shadow-sm">
+          <div class="text-4xl mb-4">📏</div>
+          <h3 class="text-xl font-bold mb-3">Matje në teren</h3>
+          <p class="text-gray-600">Ekipi ynë bën matje të sakta për laminat dhe dyer para porosisë.</p>
+        </div>
+        <div class="p-8 rounded-2xl bg-gray-50 shadow-sm">
+          <div class="text-4xl mb-4">🛠️</div>
+          <h3 class="text-xl font-bold mb-3">Montim profesional</h3>
+          <p class="text-gray-600">Montim i laminatit dhe dyerve nga ekip me përvojë.</p>
+        </div>
+        <div class="p-8 rounded-2xl bg-gray-50 shadow-sm">
+          <div class="text-4xl mb-4">💬</div>
+          <h3 class="text-xl font-bold mb-3">Këshillim për dizajn</h3>
+          <p class="text-gray-600">Ndihmë në zgjedhjen e ngjyrës, modelit dhe materialit të përshtatshëm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-5">Na Kontaktoni</h2>
+        <p class="text-gray-300 leading-8 mb-8">
+          Plotësoni formularin për ofertë ose na kontaktoni direkt për më shumë informata rreth produkteve dhe montimit.
+        </p>
+        <div class="space-y-4 text-gray-200">
+          <p><strong>Adresa:</strong> Prishtinë, Kosovë</p>
+          <p><strong>Telefoni:</strong> +383 44 000 000</p>
+          <p><strong>Email:</strong> info@germanshop.com</p>
+        </div>
+      </div>
+
+      <form id="contactForm" class="bg-white text-gray-900 p-6 sm:p-8 rounded-2xl shadow-lg">
+        <div class="mb-4">
+          <label for="name" class="block font-semibold mb-2">Emri dhe mbiemri</label>
+          <input id="name" type="text" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-yellow-600" placeholder="Shkruani emrin" />
+        </div>
+        <div class="mb-4">
+          <label for="email" class="block font-semibold mb-2">Email</label>
+          <input id="email" type="email" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-yellow-600" placeholder="email@example.com" />
+        </div>
+        <div class="mb-4">
+          <label for="service" class="block font-semibold mb-2">Shërbimi</label>
+          <select id="service" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-yellow-600">
+            <option value="">Zgjedh shërbimin</option>
+            <option>Laminat</option>
+            <option>Dyer</option>
+            <option>Montim</option>
+            <option>Matje në teren</option>
+          </select>
+        </div>
+        <div class="mb-5">
+          <label for="message" class="block font-semibold mb-2">Mesazhi</label>
+          <textarea id="message" rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-yellow-600" placeholder="Shkruani kërkesën tuaj"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-yellow-600 hover:bg-yellow-700 text-white py-3 rounded-lg font-bold">Dërgo Kërkesën</button>
+        <p id="formMessage" class="mt-4 font-semibold"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-gray-300 py-6 text-center">
+    <p>&copy; <span id="year"></span> Germanshop. Të gjitha të drejtat e rezervuara.</p>
+  </footer>
+
+  <!-- JavaScript Modern -->
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const productItems = document.querySelectorAll(".product-item");
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    // Mobile menu toggle
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    // Product filtering
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const category = button.dataset.category;
+
+        filterButtons.forEach((btn) => btn.classList.remove("active-filter"));
+        button.classList.add("active-filter");
+
+        productItems.forEach((item) => {
+          const isVisible = category === "all" || item.dataset.category === category;
+          item.style.display = isVisible ? "block" : "none";
+        });
+      });
+    });
+
+    // Basic form validation
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !service || !message) {
+        formMessage.textContent = "Ju lutem plotësoni të gjitha fushat.";
+        formMessage.className = "mt-4 font-semibold text-red-600";
+        return;
+      }
+
+      formMessage.textContent = "Kërkesa u dërgua me sukses. Do t’ju kontaktojmë së shpejti.";
+      formMessage.className = "mt-4 font-semibold text-green-600";
+      contactForm.reset();
+    });
+
+    // Dynamic year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
